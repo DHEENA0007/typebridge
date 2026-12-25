@@ -40,7 +40,7 @@ Commands:
 Options:
   -c, --config   Path to configuration file (defaults to typebridge.config.json)
   -i, --input    Source schema file path (e.g. models.ts)
-  -t, --target   Target: python, rust, go, typescript, json-schema, markdown, graphql, openapi, mcp, kotlin, swift
+  -t, --target   Target: python, rust, go, typescript, json-schema, markdown, graphql, openapi, mcp, kotlin, swift, csharp
   -o, --output   Destination output file path
   --format       Output format: text (default) or json (for stats, diff, doctor, check)
   --json         Shorthand for --format json

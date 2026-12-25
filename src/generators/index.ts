@@ -8,6 +8,7 @@ import { generateMarkdown, MarkdownGeneratorOptions } from './markdown';
 import { generateGraphQL, GraphQLGeneratorOptions } from './graphql';
 import { generateOpenAPI, generateMCPTools, OpenAPIGeneratorOptions } from './openapi';
 import { generateKotlin, KotlinGeneratorOptions } from './kotlin';
+import { generateCSharp } from './csharp';
 import { generateSwift } from './swift';
 
 export * from './python';
@@ -20,6 +21,7 @@ export * from './graphql';
 export * from './openapi';
 export * from './kotlin';
 export * from './swift';
+export * from './csharp';
 
 export type SupportedTarget =
   | 'python'
@@ -42,7 +44,9 @@ export type SupportedTarget =
   | 'mcp'
   | 'kotlin'
   | 'kt'
-  | 'swift';
+  | 'swift'
+  | 'csharp'
+  | 'cs';
 
 export interface GenerateOptions {
   python?: PythonGeneratorOptions;
@@ -94,11 +98,14 @@ export function compile(
     case 'kotlin':
     case 'kt':
       return generateKotlin(doc, options.kotlin);
+    case 'csharp':
+    case 'cs':
+      return generateCSharp(doc);
     case 'swift':
       return generateSwift(doc);
     default:
       throw new Error(
-        `Unsupported target: '${target}'. Supported targets: python, rust, go, typescript, json-schema, markdown, graphql, openapi, mcp, kotlin, swift.`
+        `Unsupported target: '${target}'. Supported targets: python, rust, go, typescript, json-schema, markdown, graphql, openapi, mcp, kotlin, swift, csharp.`
       );
   }
 }

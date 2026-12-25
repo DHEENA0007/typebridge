@@ -40,6 +40,55 @@ describe('TypeBridge Compiler Suite', () => {
     }
   });
 
+  test('generates C# records with JSON names and optional parameters last', () => {
+    const doc = parseTypeScript(`
+      export interface UserProfile {
+        id: string;
+        age?: number;
+        isActive: boolean;
+        tags?: string[];
+        user_name: string;
+      }
+    `, 'user.ts');
+    const cs = compile(doc, 'csharp');
+    assert.strictEqual(compile(doc, 'cs'), cs);
+    assert.ok(cs.includes('namespace Models;'));
+    assert.ok(cs.includes(`public record UserProfile(
+    [property: JsonPropertyName("id")] string Id,
+    [property: JsonPropertyName("isActive")] bool IsActive,
+    [property: JsonPropertyName("user_name")] string UserName,
+    [property: JsonPropertyName("age")] double? Age = null,
+    [property: JsonPropertyName("tags")] List<string>? Tags = null
+);`));
+    const user = doc.definitions[0];
+    if (user.kind === 'struct') assert.strictEqual(user.fields[1].name, 'age');
+  });
+
+  test('keeps C# string enum wire values, numeric values and typed references', () => {
+    const doc = parseTypeScript(`
+      export type Role = 'read-only' | 'admin';
+      export enum Status { Ready = 2, Done = 10 }
+      export interface Account { roles: Role[]; status: Status; }
+    `, 'enums.ts');
+    const cs = compile(doc, 'csharp');
+    assert.ok(cs.includes('[JsonConverter(typeof(JsonStringEnumConverter<Role>))]'));
+    assert.ok(cs.includes('[JsonStringEnumMemberName("read-only")]'));
+    assert.ok(cs.includes('public enum Status : long'));
+    assert.ok(cs.includes('Done = 10,'));
+    assert.ok(cs.includes('List<Role> Roles'));
+    assert.ok(cs.includes('Status Status'));
+  });
+
+  test('disambiguates C# property names without changing the JSON keys', () => {
+    const doc = parseTypeScript(`
+      export interface Entry { entry: string; user_name: string; userName: string; }
+    `, 'entry.ts');
+    const cs = compile(doc, 'cs');
+    assert.ok(cs.includes('JsonPropertyName("entry")] string Entry2'));
+    assert.ok(cs.includes('JsonPropertyName("user_name")] string UserName,'));
+    assert.ok(cs.includes('JsonPropertyName("userName")] string UserName2'));
+  });
+
   test('compiles to Python Pydantic v2', () => {
     const doc = parseTypeScript(sampleTs, 'sample.ts');
     const py = compile(doc, 'python');

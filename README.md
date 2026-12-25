@@ -36,6 +36,7 @@ TypeBridge solves this by treating your types as code that can be compiled. You 
 | Language / Format | Output Style | Target Libraries / Specifications |
 | :--- | :--- | :--- |
 | **Python** | Pydantic v2 `BaseModel` or `@dataclass` | `pydantic >= 2.0`, Python 3.10+ |
+| **C#** (`csharp` or `cs`) | Positional records and enums in `Models` | `System.Text.Json` (.NET 9+) |
 | **Rust** | `pub struct`, `pub enum` | `serde` (`Serialize`, `Deserialize`) |
 | **Go** | `type ... struct` with JSON tags | `encoding/json`, Go 1.20+ |
 | **TypeScript** | `interface` + optional Zod schema | `zod >= 3.0`, TypeScript 5.0+ |
@@ -332,7 +333,7 @@ Commands:
 Options:
   -c, --config   Path to configuration file (defaults to typebridge.config.json)
   -i, --input    Source schema file path (e.g. models.ts)
-  -t, --target   Target: python, rust, go, typescript, json-schema, markdown, graphql, openapi, mcp
+  -t, --target   Target: python, rust, go, typescript, json-schema, markdown, graphql, openapi, mcp, csharp
   -o, --output   Destination output file path
   -p, --port     Port for studio server (defaults to 3456)
   -n, --count    Number of mock data items to synthesize (defaults to 1)
@@ -346,7 +347,7 @@ Options:
 
 ## Contributing
 
-We welcome contributions! Adding a new generator (such as Swift, Kotlin, or C#) is modular and only requires implementing a single file under `src/generators/`.
+We welcome contributions! To add a new target, start with a generator under `src/generators/` and follow the registration and testing steps in the contributor guide.
 
 Please see [CONTRIBUTING.md](CONTRIBUTING.md) for local setup instructions and [GOVERNANCE.md](GOVERNANCE.md) for our contributor ladder.
 
