@@ -9,7 +9,7 @@ import { loadConfig } from '../config';
 import { runDoctor } from './doctor';
 
 const KNOWN_TARGETS: SupportedTarget[] = [
-  'python', 'rust', 'go', 'typescript', 'json-schema', 'markdown', 'graphql', 'openapi', 'mcp', 'kotlin', 'swift',
+  'python', 'rust', 'go', 'typescript', 'json-schema', 'markdown', 'graphql', 'openapi', 'mcp', 'kotlin', 'swift', 'csharp', 'cs',
 ];
 
 function style(text: string, code: string): string {
@@ -201,6 +201,8 @@ function handleReplInput(
       mcp: 'mcp',
       kotlin: 'kotlin',
       swift: 'swift',
+      csharp: 'csharp',
+      cs: 'csharp',
     };
     for (const [kw, tgt] of Object.entries(aliases)) {
       if (new RegExp(`\\b${kw}\\b`, 'i').test(lower)) {
